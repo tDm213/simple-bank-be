@@ -1,54 +1,35 @@
-# 🏦 Simple Bank - Backend
+# Simple Bank Backend (simple-bank-be) 🏦
 
-A simple banking API built with **Node.js and Express**, designed to work **only with the [simple-bank-fe](https://github.com/tDm213/simple-bank-fe) frontend**.  
+This is the backend for the Simple Bank app. It works **only** with the [simple-bank-fe frontend](https://github.com/tDm213/simple-bank-fe).
 
-Provides endpoints for authentication, user management, transactions, and pending requests.
+## Prerequisites
 
----
+- Node.js >= 16
+- npm
 
-## Table of Contents
-
-- [Features](#features)
-- [Installation](#installation)
-- [Usage](#usage)
-- [API Endpoints](#api-endpoints)
-
----
-
-## Features
-
-- ✅ User authentication with JWT  
-- ✅ Signup and login  
-- ✅ View user info and balance  
-- ✅ Send money to other users  
-- ✅ Request money from other users  
-- ✅ Approve or reject pending requests  
-- ✅ Transaction history  
-- ✅ Works seamlessly with the [simple-bank-fe](https://github.com/tDm213/simple-bank-fe) frontend  
-
-> ⚠️ **Important:** This backend is built specifically for **simple-bank-fe** and may not work with other frontends without modifications.
-
----
-
-## Installation
+## Setup
 
 1. Clone the repository:
-
-```bash
-git clone https://github.com/tDm213/simple-bank-be.git
-cd simple-bank-be
-```
-Install dependencies:
-
+   ```bash
+   git clone <your-repo-url>
+   cd simple-bank-be
+   ```
+2. Install dependencies:
 ```bash
 npm install
 ```
+3. Create a .env file based on .env.example and configure your database.
 
-Create a .env file based on .env.example:
+Generate Prisma client before first run:
+
+```bash
+npx prisma generate
 ```
-PORT=3001
-JWT_SECRET=your_jwt_secret
-DATABASE_URL=your_database_url
+
+Run migrations (if needed):
+
+```bash
+npx prisma migrate dev
 ```
 
 Start the server:
@@ -59,7 +40,7 @@ npm run dev
 
 The API will run at http://localhost:3001/api.
 
-Usage
+# Usage
 Make sure the simple-bank-fe frontend is running.
 
 Access the API endpoints via the frontend interface.
